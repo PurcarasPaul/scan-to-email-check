@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Scan to email and Microsoft 365: will your copier still work in 2027?</title>
+<meta name="description" content="Microsoft 365 stops password sign-in for scan to email from late January 2027. Type your copier model to see if it can switch to OAuth 2.0, which firmware it needs and what to do if it can't.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Will your copier still scan to email in 2027?">
+<meta property="og:description" content="Type the model. See if it can sign in to Microsoft 365 the new way, which firmware it needs and what to do if it can't.">
+<meta property="og:url" content="https://scan-to-email-check.pages.dev/">
+<meta property="og:image" content="https://scan-to-email-check.pages.dev/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://scan-to-email-check.pages.dev/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='8' rx='3' fill='%23262d29'/%3E%3Cpath d='M8 13h16v15H8z' fill='%23fff' stroke='%23262d29'/%3E%3Cpath d='M12 21l3 3 5-6' fill='none' stroke='%230b7a45' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#e9ecea;--paper:#fff;--ink:#1b211e;--soft:#56615b;--line:#c9d0cc;--slot:#262d29;--go:#0b7a45;--goink:#fff;--link:#0a5f86;--yes:#0b6b3d;--mid:#8a5200;--no:#a82318;--code:#eef1ef}
+@media (prefers-color-scheme:dark){:root{--bg:#151a17;--paper:#1f2622;--ink:#e8eeea;--soft:#a5b1aa;--line:#39433d;--slot:#070908;--go:#23a565;--goink:#04130b;--link:#7cc7ea;--yes:#6fd6a0;--mid:#f0b45e;--no:#ff978b;--code:#2a332e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main,footer{max-width:740px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(29px,6.2vw,44px);line-height:1.1;letter-spacing:-.02em;margin:34px 0 12px;text-wrap:balance}
+h2{font-size:23px;line-height:1.25;margin:48px 0 10px}
+h3{font-size:18px;margin:22px 0 4px}
+p{margin:0 0 12px}.lead{font-size:18px;color:var(--soft);max-width:60ch}
+a{color:var(--link);text-underline-offset:3px}
+code{background:var(--code);padding:1px 6px;border-radius:4px;font:.92em ui-monospace,Consolas,Menlo,monospace;overflow-wrap:anywhere}
+form{margin:22px 0 0}
+label,legend{font-weight:600;display:block;padding:0;margin:0 0 6px}
+.row{display:flex;gap:12px;align-items:center}
+input[type=text]{flex:1;min-width:0;height:56px;font-size:20px;font-weight:600;font-family:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--slot);border-radius:6px;padding:0 14px}
+@media (prefers-color-scheme:dark){input[type=text]{border-color:var(--soft)}}
+.go{flex:none;height:56px;padding:0 24px;border:0;border-radius:28px;background:var(--go);color:var(--goink);font-size:18px;font-weight:700;font-family:inherit;cursor:pointer}
+fieldset{border:0;margin:18px 0 0;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:4px 22px}
+.opts label{font-weight:400;display:flex;align-items:center;gap:8px;min-height:40px;margin:0;cursor:pointer}
+.opts input{width:19px;height:19px;accent-color:var(--go);margin:0}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.slot{height:9px;border-radius:5px;background:var(--slot);margin:26px 0 0}
+#out{background:var(--paper);margin:0 12px;padding:22px 24px 14px;border:1px solid var(--line);border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.09);scroll-margin-top:14px}
+#out.new{animation:feed .35s ease-out}
+@keyframes feed{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){#out.new{animation:none}}
+#out h2{margin:0 0 6px;font-size:27px}
+#out fieldset{margin:14px 0 0}#out ol.do{margin-top:18px}
+.v-yes{color:var(--yes)}.v-mid{color:var(--mid)}.v-no{color:var(--no)}
+.model{color:var(--soft);margin:0 0 4px}
+ol.do{padding-left:24px;margin:8px 0 14px}ol.do>li{margin:0 0 14px}ol.do b{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chips button,.plain{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--soft);border-radius:6px;padding:8px 14px;min-height:44px;cursor:pointer}
+.src{font-size:15px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}th{font-weight:600}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+details table{font-size:15px;margin:8px 0}details td:first-child{width:64%}
+footer{font-size:15px;color:var(--soft);padding-bottom:50px;margin-top:44px}
+@media (max-width:560px){#out{margin:0 4px;padding:18px 16px 10px}.row{flex-wrap:wrap}.go{width:100%}input[type=text]{flex-basis:100%}td,th{padding-right:8px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Will your copier still scan to email in 2027?</h1>
+<p class="lead">From late January 2027 Microsoft 365 stops accepting a plain password from copiers that email their scans. Type your model to see if it can switch, and what to do if it can't.</p>
+
+<form id="f" autocomplete="off">
+<label for="q">Copier or printer model</label>
+<div class="row"><input type="text" id="q" maxlength="80" placeholder="Ricoh MP C3004" autocapitalize="characters" spellcheck="false"><button class="go">Check</button></div>
+</form>
+<div class="slot"></div>
+<section id="out" aria-live="polite"><p>The model name is on the front of the machine or on its start screen. What you type stays on this page.</p></section>
+
+<h2>The dates</h2>
+<table>
+<tr><th scope="row">Late January 2027</th><td>Microsoft starts switching password sign-in off, one organisation at a time. There is no public list of who goes when. <a href="https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078">Microsoft, 16 Dec 2026</a></td></tr>
+<tr><th scope="row">Mid-March 2027</th><td>Microsoft expects to be done. <a href="https://mc.merill.net/message/MC1603745">Message MC1603745, 23 Dec 2026 (copy)</a></td></tr>
+<tr><th scope="row">31 March 2027</th><td>The last day of the extra time an administrator can ask for, for up to 50 mailboxes. <a href="https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078">Microsoft, 16 Dec 2026</a></td></tr>
+<tr><th scope="row">Second half of 2027</th><td>Microsoft says it will then name the day password sign-in goes away for good. <a href="https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835">Microsoft, January 2026</a></td></tr>
+<tr><th scope="row">New organisations</th><td>If your Microsoft 365 was set up after December 2026, password sign-in is off from the start. <a href="https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835">Microsoft, January 2026</a></td></tr>
+</table>
+<p style="margin-top:12px">Many pages still say "end of December 2026" and "an admin can simply switch it back on". That was the plan in January 2026. Microsoft's December post replaced it: setting the mailbox option back to "enabled" does not give you extra time, only the request described below does.</p>
+
+<h2 id="more-time">How an administrator asks for more time</h2>
+<p>Only a Global Administrator or Exchange Administrator can do this, and it takes a few minutes.</p>
+<ol>
+<li>Sign in to the Microsoft 365 admin center and open <a href="https://aka.ms/SMTPBasicAuthDiag">aka.ms/SMTPBasicAuthDiag</a>.</li>
+<li>Choose "Request a new exemption" and give the address of the mailbox the copier signs in with. Up to 10 per run, 50 in total.</li>
+<li>Choose Run Tests. Run it again with "show current exemption" to see that it worked.</li>
+</ol>
+<p>To find which mailboxes still sign in with a password, open the <em>SMTP AUTH Clients Submission</em> report in the Exchange admin center. <span class="src">Source: the Microsoft post of 16 December.</span></p>
+
+<h2>What the error means</h2>
+<table>
+<tr><th scope="col">On the copier or in the log</th><th scope="col">Meaning</th></tr>
+<tr><td><code>550 5.7.30</code> Basic authentication is not supported for Client Submission</td><td>This is the switch-off. The password is not wrong, it is no longer accepted. <a href="https://techcommunity.microsoft.com/blog/exchange/exchange-online-to-retire-basic-auth-for-client-submission-smtp-auth/4114750">Microsoft</a></td></tr>
+<tr><td><code>535 5.7.3</code> Authentication unsuccessful, or <code>5.7.57</code> Client not authenticated to send mail</td><td>Not the switch-off by itself. Wrong password, SMTP sign-in turned off for this mailbox, or two-step sign-in is blocking it. <a href="https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/fix-issues-with-printers-scanners-and-lob-applications-that-send-email-using-off">Microsoft</a></td></tr>
+<tr><td><code>5.7.60</code> Client does not have permissions to send as this sender</td><td>The "from" address on the copier is not the mailbox it signs in with. Use the same address in both places. <a href="https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/fix-issues-with-printers-scanners-and-lob-applications-that-send-email-using-off">Microsoft</a></td></tr>
+<tr><td><code>5.7.64</code> TenantAttribution; Relay Access Denied</td><td>You use a relay and the office's public IP address has changed. Put the new one in the connector. <a href="https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/fix-issues-with-printers-scanners-and-lob-applications-that-send-email-using-off">Microsoft</a></td></tr>
+<tr><td>Cannot connect, or a TLS / SSL error</td><td>The copier's encryption is too old, or the network blocks port 587. Microsoft needs TLS 1.2 or newer. Update the firmware first. <a href="https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/fix-issues-with-printers-scanners-and-lob-applications-that-send-email-using-off">Microsoft</a></td></tr>
+</table>
+
+<h2>Every model on the makers' lists</h2>
+<p>Read on the makers' own pages on 23 December 2026. OAuth 2.0 is the new way to sign in.</p>
+<!--LISTS-->
+</main>
+<footer>
+<p>Not affiliated with Microsoft or any maker named here. Names are used only to say which machine is meant. Checked on 23 December 2026. Makers add models and Microsoft has moved these dates before, so open the linked page before you buy or replace anything.</p>
+<p>Privacy: the page counts how often it is opened and how often a check is made, as two numbers per day. No cookies, no IP addresses, and the model you type is not sent or stored.</p>
+<p>Wrong or missing model? <a href="https://github.com/PurcarasPaul/scan-to-email-check/issues">Report it on GitHub</a>.</p>
+</footer>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+/*CHECK*/
+</script>
+<script>
+/*APP*/
+</script>
+</body>
+</html>

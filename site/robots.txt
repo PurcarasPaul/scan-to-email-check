@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://scan-to-email-check.pages.dev/sitemap.xml
